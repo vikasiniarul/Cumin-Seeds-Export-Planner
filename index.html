@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cumin Seeds Export Planner (HS 090931)</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#F6F3EC;--card:#fff;--ink:#14213D;--mut:#5B6475;--acc:#D9731A;--line:#E3DED2;--bad:#B3261E;--good:#1B7F4B;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141C;--card:#1A2030;--ink:#EDE9DF;--mut:#9AA3B5;--acc:#F0A15C;--line:#2B3347;--bad:#FF8A80;--good:#6FD3A0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141C;--card:#1A2030;--ink:#EDE9DF;--mut:#9AA3B5;--acc:#F0A15C;--line:#2B3347;--bad:#FF8A80;--good:#6FD3A0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.step{display:inline-block;background:var(--acc);color:#14213D;font-weight:700;border-radius:999px;padding:1px 10px;margin-right:8px;font-size:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:24px;color:var(--acc)}.kpi span{color:var(--mut);font-size:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:14px}tr.top td{background:rgba(217,115,26,.16);font-weight:700}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+input[type=range]{width:100%}
+.sum{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.sum .grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.neg{color:var(--bad)!important}.pos{color:var(--good)!important}
+.note{color:var(--mut);font-size:14px;margin:8px 0 0}
+.chart{width:100%;height:auto}
+</style></head><body><div class="wrap">
+<h1>Cumin Seeds Export Planner</h1>
+<p class="sub">HS 090931, cumin seeds neither crushed nor ground. Change any input and the plan recalculates.</p>
+
+<div class="sum" aria-live="polite"><strong>Plan summary</strong>
+<div class="grid" style="margin-top:8px">
+<div class="kpi"><span>Chosen market</span><b id="s_mkt">-</b></div>
+<div class="kpi"><span>Volume (tonnes)</span><b id="s_vol">-</b></div>
+<div class="kpi"><span>Revenue</span><b id="s_rev">-</b></div>
+<div class="kpi"><span>Profit</span><b id="s_pro">-</b></div>
+<div class="kpi"><span>Break-even (tonnes)</span><b id="s_be">-</b></div>
+<div class="kpi"><span>Worst-case profit</span><b id="s_wc">-</b></div>
+</div></div>
+
+<div class="card"><h2><span class="step">1</span>Product and code</h2>
+<p style="margin:0">Cumin seeds, neither crushed nor ground, HS 090931. Data source: ITC Trade Map. Value is in USD thousand in the source files and shown here in USD million. Latest complete year used: 2024 (2025 looks only partly reported).</p></div>
+
+<div class="card"><h2><span class="step">2</span>Does India have an edge?</h2>
+<div class="grid">
+<div class="kpi"><span>India's cumin exports 2024</span><b>$724.1M</b></div>
+<div class="kpi"><span>World cumin exports 2024</span><b>$861.5M</b></div>
+<div class="kpi"><span>India's world share</span><b>84.1%</b></div>
+<div class="kpi"><span>India's rank</span><b>#1</b></div>
+<div class="kpi"><span>RCA</span><b>44.6</b></div></div>
+<p class="note">RCA = (India's cumin exports ÷ India's total exports) ÷ (world cumin exports ÷ world total exports). Above 1 means India is specialised in the product.</p>
+<svg id="edge" class="chart" viewBox="0 0 700 250" role="img" aria-label="India cumin exports in USD million, 2016 to 2024"></svg></div>
+
+<div class="card"><h2><span class="step">3</span>Market choice (scorecard)</h2>
+<div class="grid">
+<label>Market size weight: <b id="vw1"></b><input type="range" id="w1" min="0" max="100" value="40"></label>
+<label>Growth weight: <b id="vw2"></b><input type="range" id="w2" min="0" max="100" value="35"></label>
+<label>Room for India weight: <b id="vw3"></b><input type="range" id="w3" min="0" max="100" value="25"></label></div>
+<label style="flex-direction:row;align-items:center;margin:10px 0"><input type="checkbox" id="uae"> Include the UAE (a re-export hub, off by default)</label>
+<div class="tw"><table><thead><tr><th>Rank</th><th>Market</th><th>Imports 2024 ($M)</th><th>Growth p.a. 2019 to 24</th><th>India's share</th><th>Score</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Scores use min-max scaling (0 to 1) across the markets shown. Room = 1 minus India's share, where India's share is India's reported exports to the market divided by the market's reported imports, capped at 100%. Weights are rescaled to add to 100%. Source: Trade Map importer and India-by-destination files.</p></div>
+
+<div class="card"><h2><span class="step">4</span>How much</h2>
+<div class="grid">
+<label>Units per week (tonnes)<input type="number" id="upw" value="5" min="0" step="0.5"></label>
+<label>Weeks of supply<input type="number" id="wks" value="20" min="0" step="1"></label>
+<label>Target share of market imports (%)<input type="number" id="shr" value="2" min="0" step="0.5"></label></div>
+<p class="note" id="td"></p>
+<p class="note">Starting values for volume, price and costs are stated assumptions, the same ones used on Slide 3. Replace them with figures you can source.</p></div>
+
+<div class="card"><h2><span class="step">5</span>Money and risk</h2>
+<div class="grid">
+<label>Price per tonne ($)<input type="number" id="pr" value="2800" min="0" step="50"></label>
+<label>Cost per tonne ($)<input type="number" id="cs" value="2300" min="0" step="50"></label>
+<label>Fixed costs ($)<input type="number" id="fx" value="20000" min="0" step="1000"></label></div>
+<h3 style="margin:16px 0 6px;font-size:16px">Stress test (pessimistic changes, in %)</h3>
+<div class="grid">
+<label>Price falls by<input type="number" id="sp" value="15" min="0" step="1"></label>
+<label>Cost rises by<input type="number" id="sc" value="15" min="0" step="1"></label>
+<label>Volume falls by<input type="number" id="sv" value="30" min="0" step="1"></label></div>
+<div class="tw" style="margin-top:10px"><table><thead><tr><th>Scenario</th><th>Volume (t)</th><th>Revenue</th><th>Profit</th></tr></thead><tbody id="st"></tbody></table></div></div>
+
+<div class="card"><h2><span class="step">6</span>Access</h2>
+<p style="margin:0 0 10px">Prefilled for Morocco from public sources where found. Confirm the MFN rate and measure count on MacMap, then edit the fields.</p>
+<div class="grid">
+<label>MFN tariff (%)<input type="text" id="a1" value="Not found publicly; confirm on MacMap"></label>
+<label>India preferential tariff (%)<input type="text" id="a2" value="None found (no trade agreement)"></label>
+<label>Rival 1 (Türkiye) tariff<input type="text" id="a3" value="May be 0% under a trade agreement; confirm"></label>
+<label>Rival 2 (Egypt) tariff<input type="text" id="a4" value="May be 0% under the Agadir agreement; confirm"></label>
+<label>Number of non-tariff measures<input type="text" id="a5" value="Count: check MacMap. Customs broker required; VAT 20%, 0.25% import tax"></label>
+<label>Top 3 measures (SPS, TBT, licensing)<input type="text" id="a6" value="To confirm on MacMap"></label>
+<label>Trade remedies<input type="text" id="a7" value="None found; confirm with WTO"></label>
+<label>Logistics route<input type="text" id="a8" value="Mundra to Casablanca (transit days to confirm)"></label></div>
+<p class="note" id="plb"></p></div>
+</div>
+<script>
+var M=[["United Arab Emirates",83984,19414,91016,"uae"],["Morocco",43289,16479,26716],["Saudi Arabia",31744,15427,19382],["United States",48663,33421,45960],["United Kingdom",18642,9841,17233]];
+var E=[274.8,336.1,416.7,450.1,504.9,448.8,459.5,559.6,724.1];
+function $(i){return document.getElementById(i)}function n(i){return parseFloat($(i).value)||0}
+function f(x){return "$"+Math.round(x).toLocaleString("en-US")}
+function chart(){var s="",mx=724.1;for(var i=0;i<E.length;i++){var h=E[i]/mx*170,x=20+i*74;s+='<rect x="'+x+'" y="'+(200-h)+'" width="56" height="'+h+'" rx="5" fill="'+(i==8?"#D9731A":"#7A8AAE")+'"/><text x="'+(x+28)+'" y="'+(194-h)+'" font-size="14" text-anchor="middle" fill="currentColor">'+Math.round(E[i])+'</text><text x="'+(x+28)+'" y="222" font-size="13" text-anchor="middle" fill="currentColor" opacity=".7">'+(2016+i)+'</text>'}
+$("edge").innerHTML=s}
+function norm(a){var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a);return a.map(function(v){return mx==mn?0:(v-mn)/(mx-mn)})}
+var pick={name:"-",imp:0};
+function calc(){
+var w=[n("w1"),n("w2"),n("w3")],t=w[0]+w[1]+w[2]||1;
+for(var i=0;i<3;i++)$("vw"+(i+1)).textContent=Math.round(w[i]/t*100)+"%";
+var L=M.filter(function(m){return !m[4]||$("uae").checked});
+var sz=norm(L.map(function(m){return m[1]})),gr=norm(L.map(function(m){return Math.pow(m[1]/m[2],.2)-1})),rm=norm(L.map(function(m){return 1-Math.min(1,m[3]/m[1])}));
+var R=L.map(function(m,i){return{m:m,sc:(w[0]*sz[i]+w[1]*gr[i]+w[2]*rm[i])/t}}).sort(function(a,b){return b.sc-a.sc});
+var h="";R.forEach(function(r,i){var m=r.m;h+='<tr'+(i==0?' class="top"':"")+'><td>'+(i+1)+'</td><td>'+m[0]+'</td><td>'+(m[1]/1000).toFixed(1)+'</td><td>'+((Math.pow(m[1]/m[2],.2)-1)*100).toFixed(1)+'%</td><td>'+(Math.min(1,m[3]/m[1])*100).toFixed(1)+'%</td><td>'+r.sc.toFixed(2)+'</td></tr>'});
+$("tb").innerHTML=h;pick={name:R[0].m[0],imp:R[0].m[1]*1000};
+var up=n("upw"),wk=n("wks"),pr=n("pr"),cs=n("cs"),fx=n("fx"),vol=up*wk,rev=vol*pr,pro=rev-vol*cs-fx;
+var mg=pr-cs,be=mg>0?fx/mg:Infinity;
+var sp=n("sp")/100,sc=n("sc")/100,sv=n("sv")/100;
+var S=[["Base",vol,pr,cs],["Price down",vol,pr*(1-sp),cs],["Cost up",vol,pr,cs*(1+sc)],["Volume down",vol*(1-sv),pr,cs],["All three",vol*(1-sv),pr*(1-sp),cs*(1+sc)]];
+var rows="",wc=Infinity;S.forEach(function(s){var r=s[1]*s[2],p=r-s[1]*s[3]-fx;if(p<wc)wc=p;rows+='<tr><td>'+s[0]+'</td><td>'+s[1].toFixed(1)+'</td><td>'+f(r)+'</td><td class="'+(p<0?"neg":"pos")+'">'+f(p)+'</td></tr>'});
+$("st").innerHTML=rows;
+$("s_mkt").textContent=pick.name;$("s_vol").textContent=vol.toFixed(1);$("s_rev").textContent=f(rev);
+$("s_pro").textContent=f(pro);$("s_pro").className=pro<0?"neg":"";
+$("s_be").textContent=isFinite(be)?be.toFixed(1):"none";
+$("s_wc").textContent=f(wc);$("s_wc").className=wc<0?"neg":"";
+var tgt=pick.imp*n("shr")/100;
+$("td").innerHTML="Top-down check: "+pick.name+" imported $"+(pick.imp/1e6).toFixed(1)+"M in 2024, so a "+n("shr")+"% share is about "+f(tgt)+". Your bottom-up revenue is "+f(rev)+(rev>tgt?", which is above the top-down figure, so check that your volume is realistic.":", which is within the top-down figure.");
+$("plb").textContent="Plan B market: "+(R[1]?R[1].m[0]:"-")+" (second in the scorecard).";
+}
+chart();document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",calc)});calc();
+</script></body></html>
